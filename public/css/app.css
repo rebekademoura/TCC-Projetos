@@ -1,0 +1,199 @@
+/*----------------------------------------------------
+  Variáveis de Cores
+----------------------------------------------------*/
+:root {
+  /* Marca */
+  --cor-principal: #D81B60;
+  --cor-secundaria: #FF9800;
+
+  /* Neutros */
+  --cor-fundo: #F8F9FA;
+  --cor-texto: #212529;
+  --cor-muta: #6C757D;
+
+  /* Estados de hover */
+  --cor-hover-principal: #C2185B;
+  --cor-hover-secundaria: #FB8C00;
+  
+  /*cor de fundo menu*/
+  --cor-fundo-menu-azul:#1E293B;
+}
+
+/*----------------------------------------------------
+  Estilos Globais
+----------------------------------------------------*/
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+               'Apple Color Emoji', 'Segoe UI Emoji',
+               'Segoe UI Symbol', 'Noto Color Emoji';
+  margin: 0;
+  padding: 0;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--cor-principal);
+}
+
+/*----------------------------------------------------
+  Utilitários de Texto
+----------------------------------------------------*/
+.text-primary {
+  color: var(--cor-principal) !important;
+}
+.text-secondary {
+  color: var(--cor-secundaria) !important;
+}
+.text-muted {
+  color: var(--cor-muta) !important;
+}
+
+/*----------------------------------------------------
+  Utilitários de Fundo
+----------------------------------------------------*/
+.bg-page {
+  background-color: var(--cor-fundo) !important;
+}
+.bg-primary {
+  background-color: var(--cor-principal) !important;
+}
+.bg-secondary {
+  background-color: var(--cor-secundaria) !important;
+}
+.bg-azul {
+  background-color: var(--cor-fundo-menu-azul) !important;
+}
+
+/*----------------------------------------------------
+  Botões Personalizados
+----------------------------------------------------*/
+.btn-primary {
+  background-color: var(--cor-principal);
+  color: #fff;
+  border: none;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover {
+  background-color: var(--cor-hover-principal);
+}
+
+.btn-secondary {
+  background-color: var(--cor-secundaria);
+  color: #fff;
+  border: none;
+  transition: background-color 0.2s;
+}
+.btn-secondary:hover {
+  background-color: var(--cor-hover-secundaria);
+}
+
+/*----------------------------------------------------
+  Links
+----------------------------------------------------*/
+a {
+  color: var(--cor-secundaria);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--cor-principal);
+  text-decoration: underline;
+}
+
+/*----------------------------------------------------
+  Form Controls
+----------------------------------------------------*/
+.form-control:focus {
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 0.2rem rgba(216,27,96,0.25);
+}
+
+/*----------------------------------------------------
+  Navbar
+----------------------------------------------------*/
+.navbar {
+  background-color: var(--cor-fundo);
+}
+.navbar .navbar-brand {
+  color: var(--cor-principal);
+}
+.navbar .nav-link {
+  color: var(--cor-texto);
+  transition: color 0.2s;
+}
+.navbar .nav-link:hover {
+  color: var(--cor-secundaria);
+}
+
+/*----------------------------------------------------
+  Footer
+----------------------------------------------------*/
+footer {
+  background-color: var(--cor-fundo);
+  color: var(--cor-muta);
+  padding: 1rem 0;
+  text-align: center;
+}
+
+
+/*----------------------------------------------------
+  Sidebar e Main Content
+----------------------------------------------------*/
+.sidebar {
+  width: 250px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--cor_fundo-azul);
+  color: #fff;
+  padding: 1rem;
+  overflow-y: auto;
+  z-index: 1020;
+}
+
+.main-content {
+  margin-left: 250px;
+  padding: 2rem;
+}
+
+/* Mobile (≤767.98px): oculta sidebar fixa e zera margem no conteúdo */
+/*----------------------------------------------------
+  Sidebar e Main Content
+----------------------------------------------------*/
+.sidebar {
+  width: 250px;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  background-color: var(--cor_fundo-azul);
+  color: #fff;
+  padding: 1rem;
+  overflow-y: auto;
+  z-index: 1020;
+}
+.main-content {
+  margin-left: 250px;
+  padding: 2rem;
+}
+
+/* Mobile (≤767.98px): oculta sidebar fixa e zera margem no conteúdo */
+@media (max-width: 767.98px) {
+  .sidebar {
+    display: none;
+  }
+  .main-content {
+    margin-left: 0;
+    margin-top: 9%;
+
+  }
+  /* Exibe o botão dropdown em mobile */
+  .mobile-menu-btn {
+    display: block !important;
+  }
+}
+/* Esconde o botão em desktop */
+.mobile-menu-btn {
+  display: none;
+}

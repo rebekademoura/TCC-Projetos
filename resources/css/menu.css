@@ -1,0 +1,89 @@
+   /* === Variáveis específicas da sidebar === */
+:root {
+  --sidebar-width-open: 240px;
+  --sidebar-width-collapsed: 72px;
+  --sidebar-bg: var(--cor_fundo-azul);
+  --sidebar-border: var(--cor-principal);
+  --sidebar-btn-bg: var(--cor-secundaria);
+  --sidebar-btn-hover: var(--cor-hover-principal);
+  --sidebar-item-hover: rgba(255,255,255,0.1);
+}
+
+    aside.sidebar {
+      position: fixed; top: 0; left: 0;
+      height: 100vh;
+      width: var(--sidebar-expanded-width);
+      background: var(--sidebar-bg);
+      color: #fff;
+      transition: width .2s;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    aside.sidebar.sidebar-collapsed {
+      width: var(--sidebar-collapsed-width);
+    }
+    aside.sidebar .link-text { white-space: nowrap; }
+    aside.sidebar.sidebar-collapsed .link-text { display: none; }
+
+    /* header */
+    .sidebar-header {
+      display: flex; align-items: center;
+      padding: 1rem;
+      gap: .75rem;
+    }
+    .sidebar-header .app-icon {
+      width: 40px; height: 40px;
+      background: var(--toggle-bg);
+      border-radius: .5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 1.2rem;
+    }
+    .sidebar-header .app-name {
+      font-size: 1.1rem; font-weight: 600;
+    }
+
+    /* menu items */
+    .sidebar-nav a {
+      display: flex; align-items: center;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .sidebar-nav a:hover {
+      background: var(--item-hover);
+      color: #fff;
+    }
+    .sidebar-nav a.active {
+      background: var(--toggle-bg);
+      color: #fff;
+    }
+    .sidebar-nav i {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    /* toggle button */
+    #sidebarToggle {
+      margin: .5rem;
+      background: var(--toggle-bg);
+      border: none; color:#fff;
+      width:32px; height:32px;
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:transform .2s;
+      align-self: flex-end;
+    }
+    #sidebarToggle:hover { transform:scale(1.1); }
+
+    /* content shift */
+    main {
+      margin-left: var(--sidebar-expanded-width);
+      transition: margin-left .2s;
+      padding: 2rem;
+    }
+    aside.sidebar.sidebar-collapsed ~ main {
+      margin-left: var(--sidebar-collapsed-width);
+    }
