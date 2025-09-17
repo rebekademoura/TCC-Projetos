@@ -1,26 +1,22 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-/* ROTAS ANTIGAS
-Route::get('/', function () {return view('welcome');})->name('index');
-Route::get('/cadastro', function () {return view('formularios.cadastro');})->name('cadastro_login');
-Route::get('/pre', function () {return view('pre_visualizacao_projeto');})->name('pre');
-Route::get('/perfil_instituicao', function () {return view('perfil.perfil_instituicao');})->name('perfil_instituicao');
-Route::get('/perfil_admin_geral', function () {return view('perfil.perfil_admin_geral');})->name('perfil_admin_geral');
-Route::get('/edicaoPerfil', function () {return view('perfil.edicao_perfil');})->name('edicao');
-Route::get('/cadastroProjeto', function () {return view('formularios.cadastro_projetos');})->name('cadastroProjeto');
-Route::view('/chamada', 'modal.modal_chamada')->name('chamada');
-Route::view('/inscritos', 'modal.modal_inscritos')->name('inscritos');
-Route::view('/addParticipante', 'modal.addParticipante')->name('addParticipante');
-Route::view('/cardPrincipal', 'cards.cardPrincipal')->name('cardPrincipal');
-Route::view('/telaIndex', 'telas.telaIndex')->name('telaIndex');
-Route::view('/menuPrincipal', 'layouts.menu_principal')->name('menuPrincipal');
-Route::view('/pesquisaProjeto', 'telas.pesquisaProjetos')->name('pesquisaProjeto');
-Route::view('/visualizacaoProjeto', 'telas.visualizacaoProjeto')->name('visualizacaoProjeto');*/
+use App\Http\Controllers\ProjectController;
+
+/*
+?ROTAS DE CONTROLLERS
+*/
+Route::post('/projects', [ProjectController::class, 'criar'])->name('projects.criar');
 
 
 
-/* NOVAS ROTAS */
+Route::middleware(['auth', 'not.participante'])->group(function () {
+/*
+    ! FAZER UM MIDDLEWARE PARA BLOQUEAR PARTICIPANTES
+*/
+});
+
+
 /* Rotas Públicas */
 Route::view('/', 'index')->name('index');
 Route::view('/login_cadastro', 'login_cadastro')->name('login_cadastro');

@@ -11,33 +11,35 @@
     </p>
   </div>
 
+  @php
+    $categoriaSel = request('categoria');
+    $periodoSel   = request('periodo');
+  @endphp
+
   {{-- Filtros + Busca centralizados e seguros --}}
   <form
-    method="POST"
-    action=""
+    method="GET"
+    action="{{ route('projetos.busca') }}"
     class="d-flex justify-content-center flex-wrap align-items-center gap-3 px-3 px-md-5 mb-5"
   >
-    @csrf
-
     {{-- Categoria --}}
     <select name="categoria" class="form-select w-auto">
       <option value="">Selecione uma Categoria</option>
-      <option value="esportes">Artístico</option>
-      <option value="ensino">Empresarial</option>
-      <option value="ensino">Ensino</option>
-      <option value="esportes">Esportes</option>
-      <option value="religioso">Religioso</option>  
-      <option value="saude">Saúde</option>
-      <option value="tecnologia">Tecnologia</option>
+      <option value="artistico"   {{ $categoriaSel === 'artistico'   ? 'selected' : '' }}>Artístico</option>
+      <option value="empresarial" {{ $categoriaSel === 'empresarial' ? 'selected' : '' }}>Empresarial</option>
+      <option value="ensino"      {{ $categoriaSel === 'ensino'      ? 'selected' : '' }}>Ensino</option>
+      <option value="esportes"    {{ $categoriaSel === 'esportes'    ? 'selected' : '' }}>Esportes</option>
+      <option value="religioso"   {{ $categoriaSel === 'religioso'   ? 'selected' : '' }}>Religioso</option>
+      <option value="saude"       {{ $categoriaSel === 'saude'       ? 'selected' : '' }}>Saúde</option>
+      <option value="tecnologia"  {{ $categoriaSel === 'tecnologia'  ? 'selected' : '' }}>Tecnologia</option>
     </select>
 
     {{-- Período --}}
     <select name="periodo" class="form-select w-auto">
       <option value="">Selecione um Período</option>
-      <option value="semana">Manhã</option>
-      <option value="mes">Tarde</option>
-      <option value="ano">Noite</option>
-      {{-- … --}}
+      <option value="manha" {{ $periodoSel === 'manha' ? 'selected' : '' }}>Manhã</option>
+      <option value="tarde" {{ $periodoSel === 'tarde' ? 'selected' : '' }}>Tarde</option>
+      <option value="noite" {{ $periodoSel === 'noite' ? 'selected' : '' }}>Noite</option>
     </select>
 
     {{-- Campo de busca --}}
@@ -47,7 +49,7 @@
       class="form-control flex-grow-1"
       style="min-width:200px; max-width:400px;"
       placeholder="Busque por um projeto"
-      required
+      value="{{ request('busca') }}"
     >
 
     {{-- Botão Buscar --}}
@@ -55,7 +57,6 @@
       Buscar <i class="bi bi-search"></i>
     </button>
   </form>
-
 
   <section class="py-5">
     <div class="container px-3 px-md-5">

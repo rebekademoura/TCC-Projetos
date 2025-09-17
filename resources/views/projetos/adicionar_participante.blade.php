@@ -148,7 +148,7 @@
                 name="senha_participante"
                 class="form-control @error('senha_participante') is-invalid @enderror"
                 placeholder="Gerada automaticamente"
-                value="{{ old('senha_participante','AKNio90asn(nO8') }}"
+                value="{{ old('senha_participante','trocar senha') }}"
                 readonly
               >
               @error('senha_participante') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
